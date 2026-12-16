@@ -157,6 +157,8 @@ python scripts/reveal_test.py --roster roster.md --data <root>/<dir> \
 
 The `--ckpt` files must match the roster exactly. Each checkpoint must first reproduce its recorded validation AUC before test metrics are computed. One receipt per checkpoint is written to `receipts/reveal_<md5>.json`; with `--ensemble`, `reveal_ensemble_<sha256>.json` reports the ensemble that averages the members' logits. An `incomplete` receipt is written before any test computation, and existing receipts are never overwritten, so an interrupted evaluation cannot be re-run in the same directory: use one fresh output directory per evaluation. `--verify-only` performs only the validation check and does not load `test.csv`.
 
+`TEST_READS.md` lists when the test splits were evaluated during the project and what changed in the method afterwards.
+
 ## Hardware and runtime
 
 We ran Frappe and ML-1M on a single RTX 3070 (8 GB) with 31 GB of host memory:
