@@ -1,0 +1,26 @@
+# avazu_x1: BARS Avazu_x1 (22 categorical fields feat_1 ... feat_22).
+# Taken from BARS (https://github.com/reczoo/BARS, Apache-2.0); original file:
+#   https://raw.githubusercontent.com/reczoo/BARS/main/ranking/ctr/AutoInt/AutoInt%2B_avazu_x1/AutoInt%2B_avazu_x1_tuner_config_06/dataset_config.yaml
+#   (official dataset_id: avazu_x1_3fb65689)
+# min_categr_count = 1 is identical in the tuner configs of three models:
+#   AutoInt+  .../AutoInt/AutoInt%2B_avazu_x1/AutoInt%2B_avazu_x1_tuner_config_06/dataset_config.yaml
+#   DeepFM    .../DeepFM/DeepFM_avazu_x1/DeepFM_avazu_x1_tuner_config_02/dataset_config.yaml
+#   DCNv2     https://raw.githubusercontent.com/reczoo/RecBench/main/ranking/ctr/DCNv2/DCNv2_avazu_x1/DCNv2_avazu_x1_tuner_config_05/dataset_config.yaml
+# feature_cols, label_col and min_categr_count are copied verbatim (no normalizer, no preprocess);
+# only the data paths and the dataset_id were changed. Number of fields C = 22.
+# The same file describes avazu_x1r (data/build_avazu_x1r.py), which has the same columns.
+avazu_x1:
+    data_root: <DATA_ROOT>/
+    data_format: csv
+    train_data: <DATA_ROOT>/avazu_x1/train.csv
+    valid_data: <DATA_ROOT>/avazu_x1/valid.csv
+    test_data: <DATA_ROOT>/avazu_x1/test.csv
+    min_categr_count: 1
+    feature_cols:
+    -   active: true
+        dtype: float
+        name: [feat_1, feat_2, feat_3, feat_4, feat_5, feat_6, feat_7, feat_8, feat_9,
+            feat_10, feat_11, feat_12, feat_13, feat_14, feat_15, feat_16, feat_17,
+            feat_18, feat_19, feat_20, feat_21, feat_22]
+        type: categorical
+    label_col: {dtype: float, name: label}

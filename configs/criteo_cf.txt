@@ -1,0 +1,2 @@
+# Criteo_x1 - FLMNet-CF (dual-source closed-form penalty kappa=2, rho=0.03, rho_f=0.30, cosine budget of 40 epochs with early stop P=2, EMA 0.9999)
+world=criteo_x1 L=4 M=5 k=2 rho=0.03 rho_f=0.3 src=glob init=author flocal=1 fgate=1 fgroups=2 fdepth=2 loss=cf ckpt=1 eval_ema=0.9999 seeds=110000 over:emb_init_std=1e-4 over:stop_rule=budget over:sched_epochs=40 over:budget_patience=2 over:lr_min=1e-5

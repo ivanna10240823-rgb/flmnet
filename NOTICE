@@ -1,0 +1,27 @@
+FLMNet
+Copyright (c) 2026 Yifan Wang and Yifei Du
+
+This project is released under the MIT License (see LICENSE).
+
+Acknowledgements
+----------------
+
+FuxiCTR (https://github.com/reczoo/FuxiCTR), Apache License 2.0.
+  The training recipes, the data preprocessing semantics (vocabulary construction,
+  padding and out-of-vocabulary ids, sequence fields) and the evaluation protocol
+  follow FuxiCTR. Some functions reimplement FuxiCTR behaviour, for example the KKBox
+  preprocess functions extract_country_code and bucketize_age in flmnet/datasets.py.
+
+BARS / RecBench (https://github.com/reczoo/BARS, https://github.com/reczoo/RecBench),
+Apache License 2.0.
+  The benchmark datasets (Criteo_x1, Avazu_x1, KKBox_x1, Frappe_x1), their splits,
+  checksums and hyper-parameter settings come from BARS.
+  The files data/dataset_configs/*/dataset_config.yaml are taken from BARS. Their
+  feature, label and min_categr_count settings are unchanged; only the data paths and
+  dataset ids were edited. The header comment of each file gives the URL of the original.
+  A copy of the Apache License 2.0 is available at
+  https://www.apache.org/licenses/LICENSE-2.0.
+
+MovieLens-1M (https://grouplens.org/datasets/movielens/1m/) is provided by GroupLens
+Research under its own terms of use; data/build_ml1m.py downloads nothing and only
+processes a copy obtained by the user.

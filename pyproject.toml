@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flmnet"
+version = "1.0.0"
+description = "FLMNet: a single field-local multiplicative tower for CTR prediction, trained with a closed-form penalty and cross-seed distillation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Yifan Wang" },
+    { name = "Yifei Du" },
+]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "scikit-learn>=1.3",
+    "pyarrow>=14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/ivanna10240823-rgb/flmnet"
+Repository = "https://github.com/ivanna10240823-rgb/flmnet"
+Issues = "https://github.com/ivanna10240823-rgb/flmnet/issues"
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flmnet*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: end-to-end smoke tests (seconds to tens of seconds)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# scripts insert their own directory into sys.path before importing
+"scripts/*" = ["E402", "I001"]
+"data/*" = ["E402", "I001"]
+"tests/*" = ["E402", "I001"]

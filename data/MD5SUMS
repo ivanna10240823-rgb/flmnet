@@ -1,0 +1,23 @@
+# MD5 checksums of the dataset CSV files (md5sum format: <md5>  <dataset>/<file>; dataset = a name in flmnet.datasets.CSV_DATASETS, or avazu_x1).
+# Check them with scripts/verify_data.py before training.
+# Sources: criteo_x1 = md5.txt of BARS Criteo_x1; avazu_x1r = output of data/build_avazu_x1r.py (its train.csv is the Avazu_x1 file);
+# kkbox and frappe = BARS KKBox_x1 and Frappe_x1 after extraction; ml1m = output of data/build_ml1m.py.
+# avazu_x1 is the BARS Avazu_x1 directory read by data/build_avazu_x1r.py; only its train.csv is listed.
+30b89c1c7213013b92df52ec44f52dc5  criteo_x1/train.csv
+f73c71fb3c4f66b6ebdfa032646bea72  criteo_x1/valid.csv
+2c48b26e84c04a69b948082edae46f8c  criteo_x1/test.csv
+f1114a07aea9e996842c71648e0f6395  avazu_x1/train.csv
+f1114a07aea9e996842c71648e0f6395  avazu_x1r/train.csv
+b9b957d55e49efb72d273550e39a11dc  avazu_x1r/valid.csv
+c69aa8b30dc246c21194050a8589977c  avazu_x1r/test.csv
+195b1ae8fc2d9267d7c8656c07ea1304  kkbox/train.csv
+398e97ac139611a09bd61a58e4240a3e  kkbox/valid.csv
+8c5f7add05a6f5258b6b3bcc00ba640b  kkbox/test.csv
+ba7306e6c4fc19dd2cd84f2f0596d158  frappe/train.csv
+88d51bf2173505436d3a8f78f2a59da8  frappe/valid.csv
+3470f6d32713dc5f7715f198ca7c612a  frappe/test.csv
+198843b6bec882cddb634cfb547f4c6a  ml1m/train.csv
+521a1860628ddcd927df1c50443f43e0  ml1m/valid.csv
+749eff9624b7a7b14bd6fcd842f3e7ef  ml1m/test.csv
+# Raw MovieLens-1M archive (input of data/build_ml1m.py)
+c4d9eecfca2ab87c1945afe126590906  ml1m/ml-1m.zip

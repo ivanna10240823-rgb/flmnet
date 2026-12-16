@@ -1,0 +1,2 @@
+# Avazu_x1r (re-split Avazu_x1) - FLMNet-CF (dual-source kappa=0.25, rho=0.05, rho_f=0.10, cosine budget of 20 epochs with early stop P=2, EMA 0.9999)
+world=avazu_x1r L=3 M=5 k=0.25 rho=0.05 rho_f=0.1 d=10 src=glob init=author flocal=1 fgate=1 fgroups=2 fdepth=2 loss=cf ckpt=1 eval_ema=0.9999 seeds=110000 over:emb_init_std=1e-4 over:stop_rule=budget over:sched_epochs=20 over:budget_patience=2 over:lr_min=1e-5 over:wd=0.0025 over:bs=4096 over:lr=5e-4

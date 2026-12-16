@@ -1,0 +1,30 @@
+# kkbox_x1: BARS KKBox_x1.
+# Number of fields C = 13 = 9 categorical + 2 sequence (genre_ids, artist_name)
+#                          + isrc (preprocess extract_country_code) + bd (preprocess bucketize_age).
+# The "19 user/song features" of the BARS README count the raw Kaggle columns, not the fields.
+# Taken from BARS (https://github.com/reczoo/BARS, Apache-2.0); original file:
+#   https://raw.githubusercontent.com/reczoo/BARS/main/ranking/ctr/AFM/AFM_kkbox_x1/AFM_kkbox_x1_tuner_config_01/dataset_config.yaml
+#   (official dataset_id: kkbox_x1_bf23df6c)
+# feature_cols, label_col and min_categr_count are copied verbatim, including dtype: str, the
+# MaskedSumPooling encoder with max_len: 3 of the two sequence fields and the two preprocess
+# functions; only the data paths and the dataset_id were changed. min_categr_count = 10.
+kkbox_x1:
+    data_root: <DATA_ROOT>/
+    data_format: csv
+    train_data: <DATA_ROOT>/kkbox_x1/train.csv
+    valid_data: <DATA_ROOT>/kkbox_x1/valid.csv
+    test_data: <DATA_ROOT>/kkbox_x1/test.csv
+    min_categr_count: 10
+    feature_cols:
+    -   active: true
+        dtype: str
+        name: [msno, song_id, source_system_tab, source_screen_name, source_type,
+            city, gender, registered_via, language]
+        type: categorical
+    - {active: true, dtype: str, encoder: MaskedSumPooling, max_len: 3, name: genre_ids,
+        type: sequence}
+    - {active: true, dtype: str, encoder: MaskedSumPooling, max_len: 3, name: artist_name,
+        type: sequence}
+    - {active: true, dtype: str, name: isrc, preprocess: extract_country_code, type: categorical}
+    - {active: true, dtype: str, name: bd, preprocess: bucketize_age, type: categorical}
+    label_col: {dtype: float, name: label}

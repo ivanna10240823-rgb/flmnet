@@ -1,0 +1,2 @@
+# MovieLens-1M - FLMNet-CF (dual-source kappa=1, rho=0.10, rho_f=0.02, d=16, FuxiCTR stopping rule, EMA 0.9994233, bs=1024)
+world=ml1m L=2 M=13 k=1 rho=0.1 rho_f=0.02 d=16 src=glob init=author flocal=1 fgate=1 fgroups=2 fdepth=2 loss=cf ckpt=1 eval_ema=0.99942330 seeds=110000 over:emb_init_std=1e-4 over:stop_rule=fuxictr over:max_epochs=100 over:lr=2e-3 over:wd=5e-4 over:bs=1024

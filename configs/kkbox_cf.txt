@@ -1,0 +1,2 @@
+# KKBox_x1 - FLMNet-CF (dual-source kappa=3, rho=0.10, rho_f=0.02, d=128, cosine budget of 30 epochs with a 22-epoch plateau, EMA 0.9993178)
+world=kkbox L=2 M=5 k=3 rho=0.1 rho_f=0.02 d=128 src=glob init=author flocal=1 fgate=1 fgroups=2 fdepth=2 loss=cf ckpt=1 eval_ema=0.9993178 seeds=110000 over:emb_init_std=0.6 over:wd=3e-4 over:bs=10000 over:stop_rule=budget over:sched_epochs=30 over:sched_plateau=22 over:lr_min=1e-5

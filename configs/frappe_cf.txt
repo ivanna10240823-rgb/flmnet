@@ -1,0 +1,2 @@
+# Frappe_x1 - FLMNet-CF (dual-source kappa=1, rho=0.10, rho_f=0.05, FuxiCTR stopping rule, EMA 0.99949088, bs=1024)
+world=frappe L=2 M=13 k=1 rho=0.1 rho_f=0.05 d=10 src=glob init=author flocal=1 fgate=1 fgroups=2 fdepth=2 loss=cf ckpt=1 eval_ema=0.99949088 seeds=110008 over:emb_init_std=1e-4 over:stop_rule=fuxictr over:max_epochs=100 over:lr=8e-3 over:wd=1e-3 over:bs=1024

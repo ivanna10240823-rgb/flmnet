@@ -1,0 +1,20 @@
+# frappe_x1: BARS Frappe_x1 (10 categorical fields; the label is the first column).
+# Taken from BARS (https://github.com/reczoo/BARS, Apache-2.0); original file:
+#   https://raw.githubusercontent.com/reczoo/BARS/main/ranking/ctr/AFN/AFN%2B_frappe_x1/AFN%2B_frappe_x1_tuner_config_02/dataset_config.yaml
+#   (official dataset_id: frappe_x1_04e961e9)
+# feature_cols, label_col and min_categr_count are copied verbatim (no normalizer, no preprocess);
+# only the data paths and the dataset_id were changed. Number of fields C = 10.
+frappe_x1:
+    data_root: <DATA_ROOT>/
+    data_format: csv
+    train_data: <DATA_ROOT>/frappe_x1/train.csv
+    valid_data: <DATA_ROOT>/frappe_x1/valid.csv
+    test_data: <DATA_ROOT>/frappe_x1/test.csv
+    min_categr_count: 1
+    feature_cols:
+    -   active: true
+        dtype: float
+        name: [user, item, daytime, weekday, isweekend, homework, cost, weather, country,
+            city]
+        type: categorical
+    label_col: {dtype: float, name: label}

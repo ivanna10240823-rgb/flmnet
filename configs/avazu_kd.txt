@@ -1,0 +1,2 @@
+# Cross-seed distillation student (kappa=0, MSE regression on the K=3 teacher logits, forked from a backbone checkpoint). Fill the two placeholders with --set: teacher=<teacher logit file> fork_from=<fork checkpoint>
+world=avazu_x1r L=3 M=5 k=0 d=10 src=glob init=author flocal=1 fgate=1 fgroups=2 fdepth=2 ckpt=1 seeds=110000 over:emb_init_std=1e-4 over:wd=0.0025 over:bs=4096 alpha=1.0 distill=mse monitor=auc teacher=<TEACHER> fork_from=<FORK_FROM> fork_order=0 fork_rule_reset=1 fork_lr=1e-4 fork_cap=60 over:stop_rule=fuxictr ema=0
