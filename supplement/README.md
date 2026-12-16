@@ -12,7 +12,7 @@ The main paper cites it as Supplement S1–S6.
 
 Contents:
 
-- **S1 Architecture and Penalty.** Structure and dual-source masking rates of FLMNet-CF on each benchmark (Table S1), plus component ablations on Criteo.
+- **S1 Architecture and Penalty.** Structure, masking rate and field-level variance parameter of FLMNet-CF on each benchmark (Table S1), plus component ablations on Criteo.
 - **S2 Avazu Re-split.** Why and how the released Avazu validation and test splits were pooled and re-split, and results on the released split (Table S2).
 - **S3 Training.** Per-benchmark training settings (Table S3), the timing experiment, cross-seed distillation, and seed counts (Table S4).
 - **S4 Baselines.** Sources of the baseline configurations and our changes to them (Table S5), checks on Criteo, sequence pooling, the QNN authors' configuration on ML-1M, and same-schedule baseline controls (Table S6).
