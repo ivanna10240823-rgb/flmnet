@@ -1,6 +1,6 @@
 # Test evaluations during the project
 
-This file lists when the test splits were evaluated, so that the results in the paper can be read against the course of the work (Supplement S2 and S6). Model selection always used the validation split. Test splits were evaluated only through `scripts/reveal_test.py` on a roster of checkpoints committed beforehand. The method changed after the earlier evaluations listed below, and the paper reports the final evaluation of each benchmark.
+This file lists when the test splits were evaluated, so that the results in the paper can be read against the course of the work (Supplement S2 and S6). Model selection always used the validation split. Every evaluation from which a reported number comes was made through `scripts/reveal_test.py` on a roster of checkpoints committed beforehand; the earlier Criteo evaluations under the categorical preparation (first two rows below) predate that tool. The method changed after the earlier evaluations listed below, and the paper reports the final evaluation of each benchmark.
 
 ## Timeline (2026, UTC dates of the evaluation receipts)
 
@@ -20,6 +20,7 @@ Some September evaluations also included FLMNet-KD students distilled from those
 
 ## What changed after the earlier evaluations
 
-- The linearized field-level variance and the re-tuned rates (`rho`, `rho_f`, with `kappa` on Avazu) were introduced after the September evaluations and selected on the validation split alone.
+- The linearized field-level variance and the re-tuned rates (`rho`, `rho_f`) were introduced after the September evaluations and selected on the validation split alone.
+- Also after the September evaluations and on the validation split alone: `kappa` was scanned again where needed (the selected values did not change), the FLMNet-KD teachers were changed to cyclic windows of seeds on Criteo, Avazu, KKBox and ML-1M, the FLMNet-KD learning rate was re-selected on Avazu and ML-1M, and the epoch cap was changed on Frappe and ML-1M (Supplement S3).
 - The baselines were not re-evaluated in December. Their test numbers come from the September evaluations, and the opponent and decision rule of each seed-wise judgement (Supplement Table S8) are the ones fixed before the September evaluation of that benchmark.
 - On the Avazu re-split, the training recipe was searched on the new validation split before Sep 29. The tower depth and width (`L=3`, `M=5`) were carried over from the released split and checked on the new validation split after the final evaluation. `L=3`, `M=5` remained the best, so neither the configuration nor the test results changed (Supplement S2).
